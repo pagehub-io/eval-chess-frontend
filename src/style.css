@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light dark;
+  --light-sq: #f0d9b5;
+  --dark-sq: #b58863;
+  --bg: #1d1f23;
+  --fg: #f4f4f5;
+  --panel: #2a2d33;
+  --muted: #9aa0a6;
+  --accent: #f1c40f;
+  --border: #3a3d44;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+#board {
+  position: relative;
+  width: min(560px, 100%);
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.sq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(28px, 6vw, 44px);
+  line-height: 1;
+  user-select: none;
+}
+
+.sq.light { background: var(--light-sq); color: #2a2d33; }
+.sq.dark  { background: var(--dark-sq);  color: #1b1b1b; }
+
+.sq.piece-w { text-shadow: 0 0 1px #fff, 0 0 2px #fff; }
+.sq.piece-b { text-shadow: 0 0 1px #000, 0 0 2px #000; }
+
+.controls {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.label {
+  width: 48px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+input[type="text"] {
+  flex: 1 1 220px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: #14161a;
+  color: var(--fg);
+  border-radius: 4px;
+  font: 13px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+button {
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font: 13px/1.2 ui-sans-serif, system-ui, sans-serif;
+}
+
+button:hover { border-color: var(--accent); }
+button:active { background: #14161a; }
+
+.meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.meta code {
+  color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
