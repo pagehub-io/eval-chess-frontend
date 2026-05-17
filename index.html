@@ -1,12 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chess Game</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, sans-serif; padding: 20px; background: #f5f5f5; }
+    .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+    h1 { margin-bottom: 16px; }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(8, 50px);
+      grid-template-rows: repeat(8, 50px);
+      width: 400px;
+      border: 2px solid #333;
+      margin-bottom: 20px;
+    }
+    .square {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      user-select: none;
+    }
+    .light { background: #f0d9b5; }
+    .dark { background: #b58863; }
+    .controls { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; gap: 8px; }
+    input[type="text"] {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    button {
+      padding: 8px 16px;
+      background: #007AFF;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover { background: #0051D5; }
+    .info {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Chess</h1>
+    <div id="board"
+         data-testid="board"
+         data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+         data-turn="white"
+         data-status="in_progress"
+         data-move-count="0"
+         data-last-move=""
+         data-move-history=""></div>
+    <div class="controls">
+      <div class="row">
+        <input type="text" data-testid="fen-input" placeholder="FEN..." autocomplete="off" />
+        <button data-testid="apply-fen">Set Position</button>
+      </div>
+      <div class="row">
+        <input type="text" data-testid="uci-input" placeholder="UCI move (e.g., e2e4)..." autocomplete="off" />
+        <button data-testid="submit-move">Submit</button>
+      </div>
+      <div class="row">
+        <button data-testid="reset-startpos">Reset</button>
+      </div>
+    </div>
+    <div class="info" id="info"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>
