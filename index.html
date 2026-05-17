@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Web App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #333;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        button:active {
+            opacity: 0.8;
+        }
+
+        .board-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .chess-board {
+            display: inline-grid;
+            grid-template-columns: repeat(8, 60px);
+            grid-template-rows: repeat(8, 60px);
+            gap: 0;
+            border: 2px solid #333;
+            background: #fff;
+        }
+
+        .square {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            user-select: none;
+            position: relative;
+        }
+
+        .square:nth-child(odd) {
+            background: #f0d9b5;
+        }
+
+        .square:nth-child(even) {
+            background: #baca44;
+        }
+
+        .square:nth-child(8n+1),
+        .square:nth-child(8n+3),
+        .square:nth-child(8n+5),
+        .square:nth-child(8n+7) {
+            background: #baca44;
+        }
+
+        .square:nth-child(8n+2),
+        .square:nth-child(8n+4),
+        .square:nth-child(8n+6),
+        .square:nth-child(8n+8) {
+            background: #f0d9b5;
+        }
+
+        .status-display {
+            text-align: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .status-display strong {
+            display: block;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .reset-button {
+            background: #ff9800;
+        }
+
+        .reset-button:hover {
+            background: #e68900;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>♟ Chess Web App</h1>
+
+        <div class="controls">
+            <div class="control-group">
+                <input data-testid="fen-input" type="text" placeholder="Enter FEN position..." />
+                <button data-testid="apply-fen">Set Position</button>
+            </div>
+
+            <div class="control-group">
+                <input data-testid="uci-input" type="text" placeholder="Enter move in UCI format (e.g., e2e4, e7e8q)" />
+                <button data-testid="submit-move">Submit</button>
+                <button data-testid="reset-startpos" class="reset-button">Reset</button>
+            </div>
+        </div>
+
+        <div class="board-container">
+            <div data-testid="board" class="chess-board" data-fen="" data-turn="white" data-status="in_progress" data-move-count="0" data-last-move="" data-move-history=""></div>
+        </div>
+
+        <div class="status-display">
+            <strong id="status-text">Status: In Progress</strong>
+            <div id="move-info">Move count: 0 | Last move: -</div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
