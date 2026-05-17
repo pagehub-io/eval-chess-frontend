@@ -4,7 +4,7 @@ install:
 	npm install
 
 up: install
-	npm run dev
+	npx vite --host 0.0.0.0 --port 8004 --strictPort
 
 test: install
-	npm test
+	npx vitest run
