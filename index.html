@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 24px; background: #1a1a1a; color: #eee; }
+    h1 { margin-bottom: 16px; }
+    #board-container { margin-bottom: 20px; }
+    .board-grid { display: grid; grid-template-columns: repeat(8, 64px); grid-template-rows: repeat(8, 64px); border: 2px solid #444; }
+    .square { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+    .light { background: #f0d9b5; }
+    .dark { background: #b58863; }
+    .piece { font-size: 44px; line-height: 1; user-select: none; }
+    .controls { display: flex; flex-direction: column; gap: 12px; width: 520px; }
+    .control-row { display: flex; gap: 8px; align-items: center; }
+    input[type="text"] { flex: 1; padding: 8px 10px; font-size: 14px; background: #2a2a2a; color: #eee; border: 1px solid #555; border-radius: 4px; }
+    button { padding: 8px 16px; font-size: 14px; cursor: pointer; background: #3a3a3a; color: #eee; border: 1px solid #666; border-radius: 4px; white-space: nowrap; }
+    button:hover { background: #4a4a4a; }
+    #status-bar { margin-top: 12px; font-size: 13px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <h1>Chess</h1>
+
+  <div id="board-container">
+    <div
+      data-testid="board"
+      data-fen=""
+      data-turn="white"
+      data-status="in_progress"
+      data-move-count="0"
+      data-last-move=""
+      data-move-history=""
+    ></div>
+  </div>
+
+  <div class="controls">
+    <div class="control-row">
+      <input data-testid="fen-input" type="text" placeholder="FEN position" />
+      <button data-testid="apply-fen">Set Position</button>
+    </div>
+    <div class="control-row">
+      <input data-testid="uci-input" type="text" placeholder="UCI move (e.g. e2e4, e7e8q)" />
+      <button data-testid="submit-move">Submit</button>
+    </div>
+    <div class="control-row">
+      <button data-testid="reset-startpos">Reset</button>
+    </div>
+  </div>
+
+  <div id="status-bar"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
