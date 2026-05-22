@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    image: eval-chess-frontend:local
+    container_name: eval-chess-frontend
+    ports:
+      - "8004:8004"
+    restart: unless-stopped

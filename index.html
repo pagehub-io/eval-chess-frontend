@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess</title>
+</head>
+<body>
+  <main class="app">
+    <h1>Chess</h1>
+
+    <div
+      data-testid="board"
+      data-fen=""
+      data-turn=""
+      data-status=""
+      data-move-count="0"
+      data-last-move=""
+      data-move-history=""
+      class="board"
+    >
+      <div class="board-grid"></div>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <label for="fen-input">FEN</label>
+        <input data-testid="fen-input" id="fen-input" type="text" autocomplete="off" spellcheck="false" />
+        <button data-testid="apply-fen" type="button">Set Position</button>
+      </div>
+      <div class="row">
+        <label for="uci-input">Move (UCI)</label>
+        <input data-testid="uci-input" id="uci-input" type="text" autocomplete="off" spellcheck="false" />
+        <button data-testid="submit-move" type="button">Submit</button>
+      </div>
+      <div class="row">
+        <button data-testid="reset-startpos" type="button">Reset</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
