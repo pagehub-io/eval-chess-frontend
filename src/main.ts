@@ -2,29 +2,40 @@ import { Chess } from 'chess.js';
 import './style.css';
 
 class ChessApp {
-  private chess: Chess;
+  private chess!: Chess;
   private moveHistory: string[] = [];
-  private boardEl: HTMLDivElement;
-  private fenInput: HTMLInputElement;
-  private uciInput: HTMLInputElement;
+  private boardEl!: HTMLDivElement;
+  private fenInput!: HTMLInputElement;
+  private uciInput!: HTMLInputElement;
 
   constructor() {
-    this.chess = new Chess();
+    try {
+      this.chess = new Chess();
 
-    this.boardEl = document.querySelector<HTMLDivElement>('[data-testid="board"]')!;
-    this.fenInput = document.querySelector<HTMLInputElement>('[data-testid="fen-input"]')!;
-    this.uciInput = document.querySelector<HTMLInputElement>('[data-testid="uci-input"]')!;
+      this.boardEl = document.querySelector<HTMLDivElement>('[data-testid="board"]')!;
+      this.fenInput = document.querySelector<HTMLInputElement>('[data-testid="fen-input"]')!;
+      this.uciInput = document.querySelector<HTMLInputElement>('[data-testid="uci-input"]')!;
 
-    document.querySelector<HTMLButtonElement>('[data-testid="apply-fen"]')!
-      .addEventListener('click', () => this.applyFen());
+      if (!this.boardEl || !this.fenInput || !this.uciInput) {
+        console.error('Required elements not found');
+        throw new Error('Required elements not found');
+      }
 
-    document.querySelector<HTMLButtonElement>('[data-testid="submit-move"]')!
-      .addEventListener('click', () => this.submitMove());
+      const applyBtn = document.querySelector<HTMLButtonElement>('[data-testid="apply-fen"]');
+      const submitBtn = document.querySelector<HTMLButtonElement>('[data-testid="submit-move"]');
+      const resetBtn = document.querySelector<HTMLButtonElement>('[data-testid="reset-startpos"]');
 
-    document.querySelector<HTMLButtonElement>('[data-testid="reset-startpos"]')!
-      .addEventListener('click', () => this.resetToStartPos());
+      if (applyBtn) applyBtn.addEventListener('click', () => this.applyFen());
+      if (submitBtn) submitBtn.addEventListener('click', () => this.submitMove());
+      if (resetBtn) resetBtn.addEventListener('click', () => this.resetToStartPos());
 
-    this.updateBoard();
+      this.updateBoard();
+
+      // Mark as initialized
+      document.body.setAttribute('data-chess-initialized', 'true');
+    } catch (error) {
+      console.error('ChessApp initialization failed:', error);
+    }
   }
 
   private applyFen(): void {
