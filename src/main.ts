@@ -12,18 +12,18 @@ class ChessApp {
     try {
       this.chess = new Chess();
 
-      this.boardEl = document.querySelector<HTMLDivElement>('[data-testid="board"]')!;
-      this.fenInput = document.querySelector<HTMLInputElement>('[data-testid="fen-input"]')!;
-      this.uciInput = document.querySelector<HTMLInputElement>('[data-testid="uci-input"]')!;
+      this.boardEl = document.querySelector<HTMLDivElement>('[testid="board"]')!;
+      this.fenInput = document.querySelector<HTMLInputElement>('[testid="fen-input"]')!;
+      this.uciInput = document.querySelector<HTMLInputElement>('[testid="uci-input"]')!;
 
       if (!this.boardEl || !this.fenInput || !this.uciInput) {
         console.error('Required elements not found');
         throw new Error('Required elements not found');
       }
 
-      const applyBtn = document.querySelector<HTMLButtonElement>('[data-testid="apply-fen"]');
-      const submitBtn = document.querySelector<HTMLButtonElement>('[data-testid="submit-move"]');
-      const resetBtn = document.querySelector<HTMLButtonElement>('[data-testid="reset-startpos"]');
+      const applyBtn = document.querySelector<HTMLButtonElement>('[testid="apply-fen"]');
+      const submitBtn = document.querySelector<HTMLButtonElement>('[testid="submit-move"]');
+      const resetBtn = document.querySelector<HTMLButtonElement>('[testid="reset-startpos"]');
 
       if (applyBtn) applyBtn.addEventListener('click', () => this.applyFen());
       if (submitBtn) submitBtn.addEventListener('click', () => this.submitMove());
