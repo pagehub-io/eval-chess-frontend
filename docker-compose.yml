@@ -1,0 +1,6 @@
+services:
+  chess-frontend:
+    build: .
+    ports:
+      - "8004:8004"
+    restart: always

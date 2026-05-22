@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: sans-serif; padding: 20px; background: #1a1a1a; color: #fff; }
+      .container { max-width: 600px; margin: 0 auto; }
+      h1 { margin-bottom: 20px; }
+      .controls { margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+      .control-row { display: flex; gap: 10px; }
+      input { padding: 8px 12px; font-size: 14px; border: 1px solid #444; background: #333; color: #fff; flex: 1; }
+      button { padding: 8px 16px; font-size: 14px; cursor: pointer; background: #4a4a4a; color: #fff; border: 1px solid #555; }
+      button:hover { background: #5a5a5a; }
+      .board-container { display: inline-block; border: 2px solid #444; }
+      .board-grid { display: grid; grid-template-columns: repeat(8, 50px); grid-template-rows: repeat(8, 50px); }
+      .square { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+      .light { background: #f0d9b5; }
+      .dark { background: #b58863; }
+      .info { margin-top: 20px; font-size: 14px; color: #aaa; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Chess</h1>
+      <div class="controls">
+        <div class="control-row">
+          <input data-testid="fen-input" type="text" placeholder="FEN string" />
+          <button data-testid="apply-fen">Set Position</button>
+        </div>
+        <div class="control-row">
+          <input data-testid="uci-input" type="text" placeholder="UCI move (e.g. e2e4)" />
+          <button data-testid="submit-move">Submit</button>
+        </div>
+        <div class="control-row">
+          <button data-testid="reset-startpos">Reset</button>
+        </div>
+      </div>
+      <div class="board-container">
+        <div
+          data-testid="board"
+          data-fen=""
+          data-turn="white"
+          data-status="in_progress"
+          data-move-count="0"
+          data-last-move=""
+          data-move-history=""
+          class="board-grid"
+        ></div>
+      </div>
+      <div class="info">
+        <p>Turn: <span id="turn-display">white</span></p>
+        <p>Status: <span id="status-display">in_progress</span></p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
