@@ -11,44 +11,17 @@ class ChessApp {
   constructor() {
     this.chess = new Chess();
 
-    const app = document.querySelector<HTMLDivElement>('#app')!;
-    app.innerHTML = `
-      <div class="container">
-        <h1>Chess App</h1>
+    this.boardEl = document.querySelector<HTMLDivElement>('[data-testid="board"]')!;
+    this.fenInput = document.querySelector<HTMLInputElement>('[data-testid="fen-input"]')!;
+    this.uciInput = document.querySelector<HTMLInputElement>('[data-testid="uci-input"]')!;
 
-        <div class="controls">
-          <div class="control-group">
-            <label for="fen-input">FEN Position:</label>
-            <input type="text" data-testid="fen-input" id="fen-input" />
-            <button data-testid="apply-fen">Set Position</button>
-          </div>
-
-          <div class="control-group">
-            <label for="uci-input">UCI Move:</label>
-            <input type="text" data-testid="uci-input" id="uci-input" />
-            <button data-testid="submit-move">Submit</button>
-          </div>
-
-          <div class="control-group">
-            <button data-testid="reset-startpos">Reset</button>
-          </div>
-        </div>
-
-        <div data-testid="board" class="board"></div>
-      </div>
-    `;
-
-    this.boardEl = app.querySelector<HTMLDivElement>('[data-testid="board"]')!;
-    this.fenInput = app.querySelector<HTMLInputElement>('[data-testid="fen-input"]')!;
-    this.uciInput = app.querySelector<HTMLInputElement>('[data-testid="uci-input"]')!;
-
-    app.querySelector<HTMLButtonElement>('[data-testid="apply-fen"]')!
+    document.querySelector<HTMLButtonElement>('[data-testid="apply-fen"]')!
       .addEventListener('click', () => this.applyFen());
 
-    app.querySelector<HTMLButtonElement>('[data-testid="submit-move"]')!
+    document.querySelector<HTMLButtonElement>('[data-testid="submit-move"]')!
       .addEventListener('click', () => this.submitMove());
 
-    app.querySelector<HTMLButtonElement>('[data-testid="reset-startpos"]')!
+    document.querySelector<HTMLButtonElement>('[data-testid="reset-startpos"]')!
       .addEventListener('click', () => this.resetToStartPos());
 
     this.updateBoard();
