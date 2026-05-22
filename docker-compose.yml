@@ -1,0 +1,11 @@
+services:
+  chess-frontend:
+    build: .
+    ports:
+      - "8004:8004"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8004"]
+      interval: 2s
+      timeout: 5s
+      retries: 3
+      start_period: 3s
