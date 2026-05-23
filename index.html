@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #1a1a1a;
+        color: #e0e0e0;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .controls {
+        background: #2a2a2a;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .control-group {
+        margin-bottom: 15px;
+      }
+
+      .control-group:last-child {
+        margin-bottom: 0;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+      }
+
+      input {
+        width: calc(100% - 120px);
+        padding: 8px;
+        font-size: 14px;
+        font-family: monospace;
+        background: #1a1a1a;
+        border: 1px solid #444;
+        color: #e0e0e0;
+        border-radius: 4px;
+      }
+
+      button {
+        padding: 8px 16px;
+        margin-left: 8px;
+        background: #3a7bc8;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      button:hover {
+        background: #2d5fa3;
+      }
+
+      button:active {
+        background: #24497a;
+      }
+
+      .board-container {
+        background: #2a2a2a;
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(8, 60px);
+        grid-template-rows: repeat(8, 60px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 2px solid #444;
+      }
+
+      .square {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+      }
+
+      .square.light {
+        background: #f0d9b5;
+      }
+
+      .square.dark {
+        background: #b58863;
+      }
+
+      .status {
+        margin-top: 15px;
+        padding: 10px;
+        background: #1a1a1a;
+        border-radius: 4px;
+        text-align: center;
+      }
+
+      .status-label {
+        font-weight: 500;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Chess</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="fen-input">FEN Position:</label>
+        <input type="text" id="fen-input" data-testid="fen-input" placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" />
+        <button data-testid="apply-fen">Set Position</button>
+      </div>
+
+      <div class="control-group">
+        <label for="uci-input">UCI Move (e.g., e2e4, e7e8q):</label>
+        <input type="text" id="uci-input" data-testid="uci-input" placeholder="e2e4" />
+        <button data-testid="submit-move">Submit</button>
+      </div>
+
+      <div class="control-group">
+        <button data-testid="reset-startpos">Reset</button>
+      </div>
+    </div>
+
+    <div class="board-container">
+      <div id="board" data-testid="board" class="board"
+           data-fen=""
+           data-turn=""
+           data-status=""
+           data-move-count="0"
+           data-last-move=""
+           data-move-history=""></div>
+      <div class="status">
+        <span class="status-label">Turn:</span>
+        <span id="turn-display">white</span>
+        <span class="status-label" style="margin-left: 20px;">Status:</span>
+        <span id="status-display">in_progress</span>
+        <span class="status-label" style="margin-left: 20px;">Moves:</span>
+        <span id="move-count-display">0</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

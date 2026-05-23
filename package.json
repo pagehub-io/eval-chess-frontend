@@ -1,0 +1,18 @@
+{
+  "name": "eval-chess-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 8004",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 8004",
+    "test": "echo 'No tests configured yet' && exit 0"
+  },
+  "dependencies": {
+    "chess.js": "^1.0.0-beta.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite": "^5.0.11"
+  }
+}
