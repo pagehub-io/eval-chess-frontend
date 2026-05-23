@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  chess-frontend:
+    build: .
+    container_name: eval-chess-frontend
+    ports:
+      - "8004:8004"
+    networks:
+      pagehub-browser_default:
+        aliases:
+          - eval-chess-frontend
+          - chess-frontend
+
+networks:
+  pagehub-browser_default:
+    external: true
