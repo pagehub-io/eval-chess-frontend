@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #1a1a2e; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 20px; min-height: 100vh; }
+    h1 { margin-bottom: 16px; font-size: 1.5rem; }
+    #board-grid { display: grid; grid-template-columns: repeat(8, 64px); grid-template-rows: repeat(8, 64px); border: 2px solid #555; }
+    .cell { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: default; user-select: none; }
+    .cell.light { background: #f0d9b5; }
+    .cell.dark { background: #b58863; }
+    .controls { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; width: 512px; }
+    .row { display: flex; gap: 8px; }
+    input { flex: 1; padding: 8px; border-radius: 4px; border: 1px solid #555; background: #2a2a3e; color: #eee; font-size: 14px; }
+    button { padding: 8px 14px; border-radius: 4px; border: none; background: #4a90d9; color: white; cursor: pointer; font-size: 14px; white-space: nowrap; }
+    button:hover { background: #357abd; }
+    #status-bar { margin-top: 8px; font-size: 13px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <h1>Chess</h1>
+  <div
+    id="board"
+    data-testid="board"
+    data-fen=""
+    data-turn="white"
+    data-status="in_progress"
+    data-move-count="0"
+    data-last-move=""
+    data-move-history=""
+
+  >
+    <div id="board-grid"></div>
+  </div>
+  <div class="controls">
+    <div class="row">
+      <input data-testid="fen-input" type="text" placeholder="FEN string…" />
+      <button data-testid="apply-fen">Set Position</button>
+    </div>
+    <div class="row">
+      <input data-testid="uci-input" type="text" placeholder="UCI move (e.g. e2e4, b7b8q)" />
+      <button data-testid="submit-move">Submit</button>
+    </div>
+    <div class="row">
+      <button data-testid="reset-startpos" style="width:100%">Reset</button>
+    </div>
+    <div id="status-bar"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
