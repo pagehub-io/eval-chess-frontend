@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Chess</h1>
+
+      <div
+        data-testid="board"
+        data-fen=""
+        data-turn="white"
+        data-status="in_progress"
+        data-move-count="0"
+        data-last-move=""
+        data-move-history=""
+        class="board"
+      >
+        <div class="grid" data-testid="board-grid"></div>
+      </div>
+
+      <section class="controls">
+        <div class="row">
+          <input
+            type="text"
+            data-testid="fen-input"
+            placeholder="FEN"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" data-testid="apply-fen">Set Position</button>
+        </div>
+
+        <div class="row">
+          <input
+            type="text"
+            data-testid="uci-input"
+            placeholder="UCI move (e.g. e2e4)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" data-testid="submit-move">Submit</button>
+        </div>
+
+        <div class="row">
+          <button type="button" data-testid="reset-startpos">Reset</button>
+        </div>
+      </section>
+
+      <section class="status">
+        <dl>
+          <dt>Turn</dt>
+          <dd data-testid="status-turn">white</dd>
+          <dt>Status</dt>
+          <dd data-testid="status-game">in_progress</dd>
+          <dt>Last move</dt>
+          <dd data-testid="status-last-move">-</dd>
+          <dt>Moves played</dt>
+          <dd data-testid="status-move-count">0</dd>
+        </dl>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

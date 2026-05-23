@@ -1,0 +1,11 @@
+services:
+  eval-chess-frontend:
+    build: .
+    ports:
+      - "8004:8004"
+    networks:
+      - pagehub-browser_default
+
+networks:
+  pagehub-browser_default:
+    external: true
