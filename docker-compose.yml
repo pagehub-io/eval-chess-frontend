@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    # Publish on the docker host so the grader's browser container can reach
+    # the app at host.docker.internal:8004.
+    ports:
+      - "8004:8004"
+    restart: "no"
