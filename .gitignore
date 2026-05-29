@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+npm-debug.log*
+.vite/
+# runner-generated service log from `make up`
+*.log
+.pagehub-benchmarks-service.log

@@ -1,0 +1,10 @@
+services:
+  chess-frontend:
+    build: .
+    # Publishing the container port makes the SUT reachable from sibling
+    # containers (pagehub-browser / pagehub-evals) at host.docker.internal:8004,
+    # and from the host's readiness probe at localhost:8004.
+    ports:
+      - "8004:8004"
+    # Port 8003 is reserved for eval-chess-backend; this pure-frontend app
+    # owns 8004 and has no backend, database, or API dependency.
