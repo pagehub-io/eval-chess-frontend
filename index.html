@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess — eval-chess-frontend</title>
+  </head>
+  <body>
+    <main class="app">
+      <h1>Chess</h1>
+
+      <!--
+        Load-bearing element. The grader binds to this by data-testid and reads
+        the data-* attributes off it. Initial attribute values are the standard
+        starting position; main.ts overwrites them on first paint.
+      -->
+      <div
+        data-testid="board"
+        id="board"
+        data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        data-turn="white"
+        data-status="in_progress"
+        data-move-count="0"
+        data-last-move=""
+        data-move-history=""
+      >
+        <div id="squares" class="squares"></div>
+      </div>
+
+      <div id="message" class="message"></div>
+
+      <section class="controls">
+        <div class="control-row">
+          <label for="fen-input">FEN</label>
+          <input
+            data-testid="fen-input"
+            id="fen-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+          />
+          <button data-testid="apply-fen" id="apply-fen" type="button">
+            Set Position
+          </button>
+        </div>
+
+        <div class="control-row">
+          <label for="uci-input">Move (UCI)</label>
+          <input
+            data-testid="uci-input"
+            id="uci-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="e2e4"
+          />
+          <button data-testid="submit-move" id="submit-move" type="button">
+            Submit
+          </button>
+        </div>
+
+        <div class="control-row">
+          <button data-testid="reset-startpos" id="reset-startpos" type="button">
+            Reset
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

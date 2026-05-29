@@ -1,0 +1,6 @@
+services:
+  eval-chess-frontend:
+    build: .
+    ports:
+      - "8004:8004"
+    # vite preview is configured (vite.config.ts) to bind 0.0.0.0:8004.

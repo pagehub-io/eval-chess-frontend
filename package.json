@@ -1,0 +1,23 @@
+{
+  "name": "eval-chess-frontend",
+  "version": "1.0.0",
+  "description": "Pure-frontend chess web app (Vite + TypeScript + chess.js) exposing a DOM contract for eval grading. Serves on :8004.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8004 --host 0.0.0.0 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 8004 --host 0.0.0.0 --strictPort",
+    "serve": "vite build && vite preview --port 8004 --host 0.0.0.0 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "devDependencies": {
+    "happy-dom": "^15.11.7",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
